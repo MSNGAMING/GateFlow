@@ -1,0 +1,112 @@
+# ==============================================================================
+# GateFlow Configuration
+# Supports Kyori MiniMessage formatting on all message fields.
+# ==============================================================================
+
+# Increment this integer (or run /gate admin bumpversion) whenever rules change.
+# Returning players must re-accept Stage 1 without re-claiming roles or starter kits.
+rules-version: 1
+
+# If true, returning players forced to re-accept after a rules-version bump must also retake Stage 2.
+reaccept-requires-quiz: false
+
+stages:
+  quiz-enabled: true
+  role-picker-enabled: true
+
+quiz:
+  # Number of random questions drawn from onboarding.yml's quiz-pool per attempt.
+  question-count: 3
+  # Shuffle answer options on every attempt to prevent memorized index sharing.
+  shuffle-options: true
+  # Wrong attempts allowed before fail-action triggers.
+  max-attempts: 3
+  # Valid values: KICK | COOLDOWN (COOLDOWN sends player back to Stage 1 with a timer)
+  fail-action: COOLDOWN
+  # Cooldown duration in seconds when fail-action is COOLDOWN.
+  cooldown-seconds: 15
+
+clients:
+  java:
+    # Delay in ticks after PlayerJoinEvent before opening the initial native Dialog.
+    join-delay-ticks: 10
+    # Interval in seconds to send a clickable /onboarding reminder if the player dismisses the dialog.
+    reprompt-interval-seconds: 12
+    # Maximum manual dismissals before kicking (0 = never kick on Java escape).
+    max-dismissals: 0
+  bedrock:
+    # Delay in ticks after PlayerJoinEvent so Bedrock finishes world & resource initialization.
+    join-delay-ticks: 30
+    # Delay in ticks before automatically reopening a dismissed Cumulus form.
+    reopen-delay-ticks: 40
+    # Maximum Escape/Back dismissals before kicking so Bedrock players never sit in limbo.
+    max-dismissals: 5
+
+quarantine:
+  bypass-permission: gateflow.bypass
+  block-chat: true
+  chat-reminder-cooldown-seconds: 3
+  # Lowercase base commands allowed while quarantined (leading slash optional).
+  command-whitelist:
+    - /onboarding
+    - /rules
+
+  # Optional holding location while quarantined (teleported via teleportAsync).
+  onboarding-spawn:
+    enabled: false
+    world: world
+    x: 0.5
+    y: 100.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+
+  # Optional warp executed ONLY on first-time onboarding completion.
+  completion-spawn:
+    enabled: false
+    world: world
+    x: 0.5
+    y: 65.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+
+storage:
+  sqlite-file: gateflow.db
+  # WAL mode allows concurrent reads with serialized writes; 4 keeps footprint minimal.
+  pool-size: 4
+  connection-timeout-ms: 5000
+  busy-timeout-ms: 5000
+
+discord:
+  enabled: false
+  webhook-url: ""
+  server-name: "Survival SMP"
+  notify-on-complete: true
+  notify-on-decline: true
+  notify-on-quiz-fail: true
+
+messages:
+  prefix: "<gradient:#38bdf8:#818cf8><bold>GateFlow</bold></gradient> <dark_gray>»</dark_gray> "
+  loading-profile: "<gray>Loading your verification profile...</gray>"
+  quarantine-reminder: "<yellow>You must finish server onboarding before playing.</yellow> <click:run_command:'/onboarding'><hover:show_text:'<green>Click to open onboarding</green>'><aqua><underlined>[Open Onboarding]</underlined></aqua></hover></click>"
+  quarantine-command-blocked: "<red>You cannot use that command until you complete onboarding. Run <yellow>/onboarding</yellow>.</red>"
+  quarantine-chat-blocked: "<red>Chat is disabled until you complete onboarding. Click or run <yellow>/onboarding</yellow>.</red>"
+  rules-updated-notice: "<gold>Server rules were updated to <yellow>v<version></yellow>. Please review and accept the updated rules.</gold>"
+  rules-accepted: "<green>Rules accepted! Continuing onboarding...</green>"
+  quiz-passed: "<green>Quiz passed (<correct>/<total>)! Moving to the next step...</green>"
+  quiz-retry: "<red>Incorrect answers (<correct>/<total>). You have <yellow><remaining></yellow> attempt(s) remaining.</red>"
+  quiz-cooldown-triggered: "<red>Too many failed quiz attempts.</red> <gray>Re-read the rules and try again in <yellow><seconds>s</yellow>.</gray>"
+  quiz-cooldown-active: "<yellow>Please wait <gold><seconds>s</gold> before retrying the rules quiz.</yellow>"
+  quiz-failed-kick: "<red><bold>Onboarding Failed</bold></red>\n<gray>You exceeded the maximum rules quiz attempts (<max>).\nRejoin when you are ready to read the rules carefully.</gray>"
+  dismissal-warning: "<yellow>Please complete onboarding to play (<dismissals>/<max_dismissals> dismissals before kick).</yellow>"
+  dismissal-kick: "<red><bold>Onboarding Incomplete</bold></red>\n<gray>You closed the onboarding screen too many times without verifying.\nRejoin and complete the steps to play.</gray>"
+  role-selected: "<green>You selected the <gold><role></gold> playstyle!</green>"
+  onboarding-complete: "<green><bold>Welcome to the server!</bold></green> <gray>You are now verified and free to play.</gray>"
+  reaccept-complete: "<green>Thank you for accepting rules <yellow>v<version></yellow>. Welcome back!</green>"
+  kit-overflow-dropped: "<yellow>Your inventory was full; overflow starter items were dropped safely at your feet.</yellow>"
+  already-verified: "<green>You are already verified for rules <yellow>v<version></yellow>.</green>"
+  preview-complete: "<aqua>[Preview]</aqua> <gray>Stage preview finished. Your database record was not modified.</gray>"
+  no-permission: "<red>You do not have permission to execute this command.</red>"
+  reload-success: "<green>GateFlow configuration and onboarding pipeline reloaded cleanly.</green>"
+  version-bumped: "<green>Rules version bumped to <yellow>v<version></yellow>. Prompted <aqua><count></aqua> online player(s).</green>"

@@ -1,0 +1,158 @@
+# ==============================================================================
+# GateFlow Onboarding Content (Rules, Quiz Pool, and Playstyle Roles)
+# ==============================================================================
+
+rules:
+  title: "<gradient:#38bdf8:#818cf8><bold>Server Rules</bold></gradient>"
+  subtitle: "<gray>Read carefully before clicking Accept. Violations result in action.</gray>"
+  accept-button: "<green><bold>Accept Rules</bold></green>"
+  decline-button: "<red><bold>Decline & Leave</bold></red>"
+  decline-kick-reason: "<red><bold>Rules Declined</bold></red>\n<gray>You must accept the server rules to play here.</gray>"
+  entries:
+    - id: no-griefing
+      title: "1. Zero Griefing & Stealing"
+      body: "Never break, alter, loot, or trap another player's builds, chests, or animals—claimed or unclaimed. Accidental damage must be repaired immediately."
+    - id: respect
+      title: "2. Respect & Zero Toxicity"
+      body: "Keep chat welcoming. Harassment, hate speech, doxxing, slurs, or spamming will result in an immediate mute or permanent ban."
+    - id: fair-play
+      title: "3. Fair Play & No Exploits"
+      body: "Hacked clients, X-ray resource packs, auto-clickers, baritone bots, and duplication glitches are strictly prohibited. Visual-only mods (Sodium, Iris, Minimap without cave/entity radar) are allowed."
+    - id: pvp-consent
+      title: "4. Consensual PvP Only"
+      body: "PvP outside designated arenas requires clear consent from all participants. Kill-trapping, bed-trapping, and spawn camping are forbidden."
+    - id: lag-friendly
+      title: "5. Lag-Friendly Builds & Farms"
+      body: "Keep entity counts reasonable, add off-switches to redstone clocks, and avoid chunk-loader abuse. Staff may disable lag-inducing contraptions without prior notice."
+
+quiz:
+  title: "<gradient:#fbbf24:#f97316><bold>Rules Verification Quiz</bold></gradient>"
+  description: "<gray>Answer all questions correctly to unlock the server.</gray>"
+  submit-button: "<green><bold>Submit Answers</bold></green>"
+  pool:
+    - id: q-unclaimed-chests
+      question: "You find an unclaimed base with unlocked chests full of diamonds. What is allowed?"
+      options:
+        - "Take half since it is unclaimed"
+        - "Leave it untouched; stealing is forbidden even in unclaimed areas"
+        - "Place a claim over it to make it yours"
+      correct-index: 1
+
+    - id: q-client-mods
+      question: "Which client modification is permitted on this server?"
+      options:
+        - "X-ray resource pack for mining"
+        - "Performance/shader mods like Sodium or Iris"
+        - "Auto-clicker for AFK mob grinding"
+      correct-index: 1
+
+    - id: q-pvp-policy
+      question: "When is it acceptable to attack another player in the survival overworld?"
+      options:
+        - "Whenever they are outside spawn"
+        - "Only if they have better gear than you"
+        - "Only with mutual consent or inside designated PvP arenas"
+      correct-index: 2
+
+    - id: q-redstone-farms
+      question: "What is required when building large redstone farms or clocks?"
+      options:
+        - "Include an off-switch and keep entity counts reasonable"
+        - "Run them 24/7 with chunk loaders"
+        - "Hide them at bedrock so staff cannot see them"
+      correct-index: 0
+
+    - id: q-accidental-damage
+      question: "You accidentally trigger a creeper next to someone else's wooden house. What should you do?"
+      options:
+        - "Log off quickly before anyone sees"
+        - "Repair the damage right away and let the owner know"
+        - "Leave a sign saying it was a mob, not you"
+      correct-index: 1
+
+    - id: q-chat-conduct
+      question: "How are harassment, slurs, or spamming in chat handled?"
+      options:
+        - "Ignored unless an admin is online"
+        - "Allowed in private messages only"
+        - "Strictly prohibited and results in an immediate mute or ban"
+      correct-index: 2
+
+roles:
+  title: "<gradient:#34d399:#10b981><bold>Choose Your Playstyle</bold></gradient>"
+  description: "<gray>Pick your starting role and kit. This choice is permanent for your first onboarding.</gray>"
+  options:
+    builder:
+      display-name: "<aqua>Architect</aqua>"
+      description: "Starts with stoneworking tools, scaffolding, and torches to break ground fast."
+      luckperms-group: "builder"
+      console-commands: []
+      starter-kit:
+        - material: IRON_PICKAXE
+          amount: 1
+          name: "<aqua>Architect's Pickaxe</aqua>"
+          lore:
+            - "<gray>Issued by GateFlow Onboarding</gray>"
+          enchantments:
+            efficiency: 2
+            unbreaking: 1
+        - material: IRON_AXE
+          amount: 1
+          name: "<aqua>Timber Framing Axe</aqua>"
+          lore:
+            - "<gray>Issued by GateFlow Onboarding</gray>"
+          enchantments:
+            efficiency: 1
+        - material: SCAFFOLDING
+          amount: 32
+        - material: TORCH
+          amount: 32
+        - material: COOKED_BEEF
+          amount: 16
+
+    explorer:
+      display-name: "<green>Pathfinder</green>"
+      description: "Starts with mobility supplies, compass, spyglass, and rations for long expeditions."
+      luckperms-group: "explorer"
+      console-commands: []
+      starter-kit:
+        - material: IRON_BOOTS
+          amount: 1
+          name: "<green>Pathfinder Boots</green>"
+          lore:
+            - "<gray>Issued by GateFlow Onboarding</gray>"
+          enchantments:
+            feather_falling: 2
+            unbreaking: 1
+        - material: OAK_BOAT
+          amount: 1
+        - material: COMPASS
+          amount: 1
+        - material: SPYGLASS
+          amount: 1
+        - material: COOKED_SALMON
+          amount: 24
+
+    pvper:
+      display-name: "<red>Vanguard</red>"
+      description: "Starts with reliable iron combat gear and a shield for arenas and hostile nights."
+      luckperms-group: "vanguard"
+      console-commands: []
+      starter-kit:
+        - material: IRON_SWORD
+          amount: 1
+          name: "<red>Vanguard Blade</red>"
+          lore:
+            - "<gray>Issued by GateFlow Onboarding</gray>"
+          enchantments:
+            sharpness: 1
+            unbreaking: 1
+        - material: SHIELD
+          amount: 1
+          name: "<red>Vanguard Buckler</red>"
+          lore:
+            - "<gray>Issued by GateFlow Onboarding</gray>"
+        - material: GOLDEN_APPLE
+          amount: 2
+        - material: COOKED_PORKCHOP
+          amount: 16
